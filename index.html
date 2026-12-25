@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Studio – PDF to Image &amp; Image to PDF</title>
+<meta name="description" content="Convert PDF to images and images to PDF, with crop, eraser and brightness tools. Runs in your browser; files are never uploaded.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d9480f'/><path d='M9 6h10l5 5v15H9z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PDF Studio</h1>
+  <p>Your files stay on your device. Nothing is uploaded.</p>
+  <nav>
+    <button data-tab="p2i" class="on">PDF → Images</button>
+    <button data-tab="i2p">Images → PDF <span id="count"></span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="p2i">
+    <label class="drop" id="pdfDrop">
+      <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+      <b>Choose a PDF</b><span>or drop it here</span>
+    </label>
+    <div class="bar">
+      <label>Format <select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select></label>
+      <label>Quality <select id="scale"><option value="1.5">Normal</option><option value="2.5" selected>High</option><option value="4">Very high</option></select></label>
+      <span class="grow"></span>
+      <button id="toBuilder" disabled>Edit / rebuild PDF</button>
+      <button id="zip" class="primary" disabled>Download all (ZIP)</button>
+    </div>
+    <div class="grid" id="pages"></div>
+  </section>
+
+  <section id="i2p" hidden>
+    <label class="drop" id="imgDrop">
+      <input type="file" id="imgInput" accept="image/*" multiple hidden>
+      <b>Add images</b><span>or drop them here</span>
+    </label>
+    <div class="bar">
+      <label>Page <select id="size"><option value="fit">Same as image</option><option value="a4" selected>A4</option><option value="letter">Letter</option></select></label>
+      <label>Margin <select id="margin"><option value="0">None</option><option value="18" selected>Small</option><option value="36">Large</option></select></label>
+      <span class="grow"></span>
+      <button id="clear" disabled>Clear</button>
+      <button id="makePdf" class="primary" disabled>Download PDF</button>
+    </div>
+    <p class="hint" id="hint" hidden>Drag a picture or use ← → to reorder. Tap ✎ to edit.</p>
+    <div class="grid" id="images"></div>
+  </section>
+</main>
+
+<div id="status" role="status" hidden></div>
+
+<dialog id="editor">
+  <div class="ed-top">
+    <button id="edCancel">Cancel</button>
+    <button id="edUndo">Undo</button>
+    <button id="edReset">Reset</button>
+    <button id="edApply" class="primary">Save</button>
+  </div>
+  <div class="stage"><div class="wrap"><canvas id="view"></canvas><div id="cropBox" hidden></div></div></div>
+  <div class="tools">
+    <div class="row" id="toolRow">
+      <button data-tool="crop">Crop</button>
+      <button data-tool="erase">Eraser</button>
+      <button data-tool="pen">Pen</button>
+      <button data-tool="adjust">Adjust</button>
+      <button id="rotate">Rotate</button>
+      <button id="flip">Flip</button>
+    </div>
+    <div class="row opts" data-for="crop"><span>Drag on the picture to select an area.</span><button id="doCrop" class="primary" disabled>Crop</button></div>
+    <div class="row opts" data-for="erase pen">
+      <label>Size <input type="range" id="brush" min="1" max="100" value="25"></label>
+      <label>Colour <input type="color" id="color" value="#ffffff"></label>
+      <label id="matchWrap"><input type="checkbox" id="match" checked> Match background</label>
+    </div>
+    <div class="row opts" data-for="adjust">
+      <label>Brightness <input type="range" id="bright" min="-100" max="100" value="0"></label>
+      <label>Contrast <input type="range" id="contrast" min="-100" max="100" value="0"></label>
+      <label><input type="checkbox" id="gray"> Black &amp; white</label>
+    </div>
+  </div>
+</dialog>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
