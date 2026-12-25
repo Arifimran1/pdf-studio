@@ -33,4 +33,4 @@ dialog[open]{display:flex;flex-direction:column}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .opts{margin-top:10px}
 input[type=range]{vertical-align:middle;accent-color:var(--accent)}
-footer{text-align:center;color:var(--muted);padding:16px 16px 72px}footer b{color:var(--ink);font-variant-numeric:tabular-nums}
+footer p{margin:0 0 8px}footer a{color:inherit}footer{text-align:center;color:var(--muted);padding:16px 16px 72px}footer b{color:var(--ink);font-variant-numeric:tabular-nums}
