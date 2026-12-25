@@ -11,7 +11,7 @@
 <body>
 <header>
   <h1>PDF Studio</h1>
-  <p>Your files stay on your device. Nothing is uploaded.</p>
+  <p>Your files stay on your device. They are never uploaded.</p>
   <nav>
     <button data-tab="p2i" class="on">PDF → Images</button>
     <button data-tab="i2p">Images → PDF <span id="count"></span></button>
@@ -51,6 +51,8 @@
   </section>
 </main>
 
+<footer id="visits" hidden>Visitors today: <b id="vToday"></b> · All time: <b id="vTotal"></b></footer>
+
 <div id="status" role="status" hidden></div>
 
 <dialog id="editor">
@@ -87,5 +89,8 @@
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
 <script type="module" src="app.js"></script>
+<script type="module" src="visits.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
